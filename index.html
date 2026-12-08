@@ -1,0 +1,2899 @@
+﻿<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#090b10" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>New Technology Software — Tracking svozů</title>
+
+
+  <style>
+    /* =========================================================
+       iOS 27 LIQUID GLASS DESIGN SYSTEM & TOKENS
+       ========================================================= */
+    :root {
+      --font-ios: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+
+      /* Light Mode Palette */
+      --bg-base: #eef2f9;
+      --mesh-1: rgba(90, 175, 255, 0.42);
+      --mesh-2: rgba(155, 130, 255, 0.34);
+      --mesh-3: rgba(88, 224, 195, 0.28);
+      --mesh-4: rgba(255, 185, 220, 0.25);
+
+
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.80);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.44);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-inner-rim: inset 0 1px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(15, 23, 42, 0.04);
+      --glass-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.14), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-tertiary: #64748b;
+
+
+      --ios-blue: #007aff;
+      --ios-blue-hover: #0066d6;
+      --ios-blue-glow: rgba(0, 122, 255, 0.28);
+      --ios-blue-soft: rgba(0, 122, 255, 0.11);
+
+
+      --ios-green: #28cd41;
+      --ios-green-deep: #1fa835;
+      --ios-green-soft: rgba(40, 205, 65, 0.14);
+
+
+      --ios-red: #ff3b30;
+      --ios-red-text: #d70015;
+      --ios-red-soft: rgba(255, 59, 48, 0.11);
+      --ios-red-border: rgba(255, 59, 48, 0.28);
+
+
+      --ios-orange: #ff9500;
+      --ios-orange-text: #c96a00;
+      --ios-orange-soft: rgba(255, 149, 0, 0.13);
+      --ios-orange-border: rgba(255, 149, 0, 0.34);
+
+
+      --control-bg: rgba(255, 255, 255, 0.72);
+      --control-border: rgba(15, 23, 42, 0.09);
+      --divider: rgba(15, 23, 42, 0.08);
+      --backdrop-dim: rgba(15, 23, 42, 0.34);
+
+
+      --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --spring-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-base: #07090f;
+        --mesh-1: rgba(10, 132, 255, 0.34);
+        --mesh-2: rgba(120, 82, 255, 0.28);
+        --mesh-3: rgba(48, 209, 148, 0.18);
+        --mesh-4: rgba(255, 69, 148, 0.16);
+
+
+        --glass-bg: rgba(26, 30, 42, 0.62);
+        --glass-bg-strong: rgba(30, 35, 48, 0.84);
+        --glass-bg-subtle: rgba(255, 255, 255, 0.06);
+        --glass-border: rgba(255, 255, 255, 0.14);
+        --glass-inner-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.18), inset 0 -1px 0.5px rgba(0, 0, 0, 0.35);
+        --glass-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.65), 0 6px 20px -4px rgba(0, 0, 0, 0.45);
+
+
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-tertiary: #94a3b8;
+
+
+        --ios-blue: #0a84ff;
+        --ios-blue-hover: #3399ff;
+        --ios-blue-glow: rgba(10, 132, 255, 0.36);
+        --ios-blue-soft: rgba(10, 132, 255, 0.18);
+
+
+        --ios-green: #30d158;
+        --ios-green-deep: #30d158;
+        --ios-green-soft: rgba(48, 209, 88, 0.16);
+
+
+        --ios-red: #ff453a;
+        --ios-red-text: #ff6961;
+        --ios-red-soft: rgba(255, 69, 58, 0.15);
+        --ios-red-border: rgba(255, 69, 58, 0.34);
+
+
+        --ios-orange: #ff9f0a;
+        --ios-orange-text: #ffb340;
+        --ios-orange-soft: rgba(255, 159, 10, 0.16);
+        --ios-orange-border: rgba(255, 159, 10, 0.38);
+
+
+        --control-bg: rgba(255, 255, 255, 0.08);
+        --control-border: rgba(255, 255, 255, 0.14);
+        --divider: rgba(255, 255, 255, 0.1);
+        --backdrop-dim: rgba(0, 0, 0, 0.62);
+      }
+    }
+
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: var(--font-ios);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+
+    /* =========================================================
+       LIVING AMBIENT MESH BACKGROUND
+       ========================================================= */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      will-change: transform;
+      opacity: 0.9;
+    }
+
+
+    .orb-1 {
+      width: 68vmax;
+      height: 68vmax;
+      top: -24vmax;
+      left: -18vmax;
+      background: radial-gradient(circle, var(--mesh-1) 0%, transparent 68%);
+      animation: floatOrb1 18s ease-in-out infinite alternate;
+    }
+
+
+    .orb-2 {
+      width: 62vmax;
+      height: 62vmax;
+      bottom: -22vmax;
+      right: -18vmax;
+      background: radial-gradient(circle, var(--mesh-2) 0%, transparent 68%);
+      animation: floatOrb2 22s ease-in-out infinite alternate;
+    }
+
+
+    .orb-3 {
+      width: 50vmax;
+      height: 50vmax;
+      top: 38%;
+      left: 55%;
+      background: radial-gradient(circle, var(--mesh-3) 0%, transparent 70%);
+      animation: floatOrb3 16s ease-in-out infinite alternate;
+    }
+
+
+    .orb-4 {
+      width: 44vmax;
+      height: 44vmax;
+      bottom: 20%;
+      left: -12vmax;
+      background: radial-gradient(circle, var(--mesh-4) 0%, transparent 70%);
+      animation: floatOrb2 25s ease-in-out infinite alternate-reverse;
+    }
+
+
+    @keyframes floatOrb1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(8vw, 6vh, 0) scale(1.08); }
+    }
+    @keyframes floatOrb2 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-7vw, -7vh, 0) scale(1.1); }
+    }
+    @keyframes floatOrb3 {
+      0% { transform: translate3d(0, 0, 0) scale(0.96); }
+      100% { transform: translate3d(-10vw, 5vh, 0) scale(1.06); }
+    }
+
+
+    /* =========================================================
+       TOP BAR — "New Technology Software" (iOS 27 Glass Bar)
+       ========================================================= */
+    .top-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+
+    .top-bar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 26px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-inner-rim), 0 12px 32px -10px rgba(15, 23, 42, 0.14);
+      animation: barEnter 0.65s var(--spring-smooth) both;
+    }
+
+
+    @keyframes barEnter {
+      from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #0a84ff, #5e5ce6);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 6px 14px -4px rgba(10, 132, 255, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--control-border);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: all 0.4s var(--spring-smooth);
+    }
+
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ios-blue);
+      box-shadow: 0 0 8px var(--ios-blue);
+      animation: pulseDot 1.3s ease-in-out infinite;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+
+    .status-pill.is-online .status-dot {
+      background: var(--ios-green);
+      box-shadow: 0 0 8px var(--ios-green);
+      animation: none;
+    }
+    .status-pill.is-error .status-dot {
+      background: var(--ios-red);
+      box-shadow: 0 0 8px var(--ios-red);
+      animation: none;
+    }
+    .status-pill.is-slow .status-dot {
+      background: var(--ios-orange);
+      box-shadow: 0 0 8px var(--ios-orange);
+      animation: none;
+    }
+
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.72); opacity: 0.45; }
+    }
+
+
+    /* =========================================================
+       MAIN STAGE & GLASS CARD
+       ========================================================= */
+    .stage {
+      position: relative;
+      z-index: 10;
+      min-height: calc(100dvh - 86px - env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+    }
+
+
+    .glass-card {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 34px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(42px) saturate(210%);
+      -webkit-backdrop-filter: blur(42px) saturate(210%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-inner-rim), var(--glass-shadow);
+      padding: 28px 22px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.45s var(--spring-smooth), opacity 0.4s ease;
+      animation: cardEnter 0.7s var(--spring-smooth) 0.05s both;
+    }
+
+
+    .glass-card.is-receded {
+      transform: scale(0.955);
+      opacity: 0.75;
+    }
+
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 42%);
+      pointer-events: none;
+    }
+
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+
+    .view-panel {
+      position: relative;
+      z-index: 1;
+    }
+
+
+    .hidden {
+      display: none !important;
+    }
+
+
+    /* =========================================================
+       LOADING & CONNECTION STATUS VIEW
+       ========================================================= */
+    .loading-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 26px 8px;
+      min-height: 190px;
+    }
+
+
+    .loading-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px 22px;
+      border-radius: 22px;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-inner-rim);
+      animation: fadeScaleIn 0.45s var(--spring-smooth) both;
+    }
+
+
+    /* Authentic Apple iOS 12-spoke Activity Indicator */
+    .ios-spinner {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+
+    .ios-spinner span {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 2.6px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--text-primary);
+      transform-origin: center -4.5px;
+      opacity: 0.16;
+      animation: iosSpinFade 1s linear infinite;
+    }
+
+
+    .ios-spinner span:nth-child(1)  { transform: translate(-50%, 4.5px) rotate(0deg);   animation-delay: -0.916s; }
+    .ios-spinner span:nth-child(2)  { transform: translate(-50%, 4.5px) rotate(30deg);  animation-delay: -0.833s; }
+    .ios-spinner span:nth-child(3)  { transform: translate(-50%, 4.5px) rotate(60deg);  animation-delay: -0.750s; }
+    .ios-spinner span:nth-child(4)  { transform: translate(-50%, 4.5px) rotate(90deg);  animation-delay: -0.666s; }
+    .ios-spinner span:nth-child(5)  { transform: translate(-50%, 4.5px) rotate(120deg); animation-delay: -0.583s; }
+    .ios-spinner span:nth-child(6)  { transform: translate(-50%, 4.5px) rotate(150deg); animation-delay: -0.500s; }
+    .ios-spinner span:nth-child(7)  { transform: translate(-50%, 4.5px) rotate(180deg); animation-delay: -0.416s; }
+    .ios-spinner span:nth-child(8)  { transform: translate(-50%, 4.5px) rotate(210deg); animation-delay: -0.333s; }
+    .ios-spinner span:nth-child(9)  { transform: translate(-50%, 4.5px) rotate(240deg); animation-delay: -0.250s; }
+    .ios-spinner span:nth-child(10) { transform: translate(-50%, 4.5px) rotate(270deg); animation-delay: -0.166s; }
+    .ios-spinner span:nth-child(11) { transform: translate(-50%, 4.5px) rotate(300deg); animation-delay: -0.083s; }
+    .ios-spinner span:nth-child(12) { transform: translate(-50%, 4.5px) rotate(330deg); animation-delay: 0s; }
+
+
+    @keyframes iosSpinFade {
+      0%   { opacity: 0.95; }
+      100% { opacity: 0.14; }
+    }
+
+
+    .loading-text {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+
+    .loading-sub {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--text-tertiary);
+      letter-spacing: -0.01em;
+    }
+
+
+    /* Connection Error State inside same card (without spinner) */
+    .connection-status-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      animation: fadeScaleIn 0.45s var(--spring-smooth) both;
+    }
+
+
+    /* NEW FEATURE 1: Animated Red Cross with Spinning Red Circle */
+    .cross-stage {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+
+    .cross-glow {
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 59, 48, 0.34) 0%, transparent 72%);
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+
+    .cross-stage.is-animating .cross-glow {
+      animation: glowBloom 0.9s var(--spring-smooth) 0.32s forwards;
+    }
+
+
+    .cross-svg {
+      width: 92px;
+      height: 92px;
+      overflow: visible;
+    }
+
+
+    .cross-fill-bg {
+      fill: var(--ios-red);
+      opacity: 0;
+      transform-origin: 60px 60px;
+      transform: scale(0.75);
+    }
+
+
+    .cross-stage.is-animating .cross-fill-bg {
+      animation: fillBloom 0.45s var(--spring-smooth) 0.68s forwards;
+    }
+
+
+    .cross-circle-group {
+      transform-origin: 60px 60px;
+    }
+
+
+    .cross-stage.is-animating .cross-circle-group {
+      animation: spinCircle 0.95s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    }
+
+
+    .cross-circle-stroke {
+      fill: none;
+      stroke: var(--ios-red);
+      stroke-width: 6.5;
+      stroke-linecap: round;
+      stroke-dasharray: 302;
+      stroke-dashoffset: 302;
+    }
+
+
+    .cross-stage.is-animating .cross-circle-stroke {
+      animation: drawCircle 0.92s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    }
+
+
+    .cross-lines-group {
+      transform-origin: 60px 60px;
+    }
+
+
+    .cross-stage.is-animating .cross-lines-group {
+      animation: checkPop 0.38s var(--spring-bounce) 1.06s forwards;
+    }
+
+
+    .cross-line {
+      fill: none;
+      stroke: var(--ios-red);
+      stroke-width: 7.5;
+      stroke-linecap: round;
+      stroke-dasharray: 56;
+      stroke-dashoffset: 56;
+    }
+
+
+    .cross-stage.is-animating .cross-line-1 {
+      animation: drawCrossLine 0.34s var(--spring-smooth) 0.64s forwards;
+    }
+
+
+    .cross-stage.is-animating .cross-line-2 {
+      animation: drawCrossLine 0.34s var(--spring-smooth) 0.80s forwards;
+    }
+
+
+    @keyframes drawCrossLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+
+    .conn-message {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
+      font-weight: 600;
+      letter-spacing: -0.012em;
+      padding: 16px 18px;
+      border-radius: 22px;
+      word-break: break-word;
+    }
+
+
+    .conn-message.is-red {
+      color: var(--ios-red-text);
+      background: var(--ios-red-soft);
+      border: 1px solid var(--ios-red-border);
+    }
+
+
+    .conn-message.is-orange {
+      color: var(--ios-orange-text);
+      background: var(--ios-orange-soft);
+      border: 1px solid var(--ios-orange-border);
+    }
+
+
+    .btn-retry {
+      margin-top: 4px;
+      appearance: none;
+      border: 1px solid var(--control-border);
+      background: var(--control-bg);
+      color: var(--ios-blue);
+      font-family: var(--font-ios);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s var(--spring-smooth), background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+
+    .btn-retry:hover {
+      background: var(--glass-bg-strong);
+      transform: translateY(-1px);
+    }
+
+
+    .btn-retry:active {
+      transform: scale(0.96);
+    }
+
+
+    /* =========================================================
+       TRACKING DASHBOARD VIEW (After Successful Connection)
+       ========================================================= */
+    .dashboard-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: staggerUp 0.55s var(--spring-smooth) forwards;
+    }
+    .stagger-1 { animation-delay: 0.04s; }
+    .stagger-2 { animation-delay: 0.12s; }
+    .stagger-3 { animation-delay: 0.20s; }
+    .stagger-4 { animation-delay: 0.28s; }
+
+
+    @keyframes staggerUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+
+    .dash-subtitle {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+
+    .verified-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--ios-green-soft);
+      color: var(--ios-green-deep);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+    }
+
+
+    /* Info Message Block (Divided & Highlighted) */
+    .welcome-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 24px;
+      background: var(--glass-bg-subtle);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-inner-rim);
+    }
+
+
+    .welcome-greeting {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+
+    .welcome-greeting strong {
+      font-weight: 700;
+    }
+
+
+    .next-pickup-highlight {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--ios-blue-soft), rgba(94, 92, 230, 0.12));
+      border: 1px solid rgba(0, 122, 255, 0.22);
+    }
+
+
+    .pickup-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+
+    .pickup-date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: var(--ios-blue);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 6px 16px -4px var(--ios-blue-glow);
+    }
+
+
+    .welcome-support-note {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--text-tertiary);
+      padding-top: 2px;
+    }
+
+
+    /* =========================================================
+       DATE PICKER TRIGGER FIELD
+       ========================================================= */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-left: 6px;
+      letter-spacing: -0.01em;
+    }
+
+
+    .date-trigger {
+      width: 100%;
+      appearance: none;
+      border: 1.5px solid var(--control-border);
+      background: var(--control-bg);
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-family: var(--font-ios);
+      box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.22s var(--spring-smooth), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+
+    .date-trigger:hover {
+      border-color: rgba(0, 122, 255, 0.45);
+      background: var(--glass-bg-strong);
+      box-shadow: 0 10px 24px -8px var(--ios-blue-glow);
+    }
+
+
+    .date-trigger:active {
+      transform: scale(0.985);
+    }
+
+
+    .date-trigger:disabled {
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+
+    .date-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+
+    .date-trigger-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--ios-blue-soft);
+      color: var(--ios-blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+
+    .date-trigger-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+
+    .date-trigger-value {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+
+    .date-trigger-dayname {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      text-transform: capitalize;
+    }
+
+
+    .date-trigger-chevron {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--glass-bg-subtle);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      transition: transform 0.3s var(--spring-smooth);
+    }
+
+
+    .date-trigger:hover .date-trigger-chevron {
+      transform: translateX(2px);
+      color: var(--ios-blue);
+    }
+
+
+    /* =========================================================
+       PRIMARY CTA BUTTON — "Zobrazit stav nyní"
+       ========================================================= */
+    .btn-primary {
+      position: relative;
+      width: 100%;
+      appearance: none;
+      border: none;
+      border-radius: 22px;
+      padding: 17px 22px;
+      font-family: var(--font-ios);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      background: linear-gradient(180deg, #1b8cff 0%, #007aff 55%, #0066e0 100%);
+      box-shadow: 0 14px 30px -10px var(--ios-blue-glow), inset 0 1.5px 1px rgba(255, 255, 255, 0.38);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+      transition: transform 0.24s var(--spring-smooth), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.26) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.65s var(--spring-smooth);
+    }
+
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -10px rgba(0, 122, 255, 0.52), inset 0 1.5px 1px rgba(255, 255, 255, 0.48);
+    }
+
+
+    .btn-primary:hover::after {
+      transform: translateX(120%);
+    }
+
+
+    .btn-primary:active {
+      transform: scale(0.972);
+      filter: brightness(0.95);
+    }
+
+
+    .btn-primary:disabled {
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+
+    /* =========================================================
+       WARNING ALERT FOR INVALID DATE (WITH PULSING ANIMATION)
+       ========================================================= */
+    .date-warning {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 20px;
+      background: var(--ios-orange-soft);
+      border: 1px solid var(--ios-orange-border);
+      color: var(--ios-orange-text);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.48;
+      letter-spacing: -0.01em;
+      will-change: transform, box-shadow;
+    }
+
+
+    .date-warning.show-anim {
+      animation: warningPulseGlow 1.75s var(--spring-smooth) both;
+    }
+
+
+    .date-warning.show-anim .warning-icon-wrap {
+      animation: warningIconPulse 1.75s ease-in-out both;
+    }
+
+
+    .warning-icon-wrap {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ios-orange);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      box-shadow: 0 4px 12px rgba(255, 149, 0, 0.38);
+    }
+
+
+    @keyframes warningPulseGlow {
+      0% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.94);
+        box-shadow: 0 0 0 0 rgba(255, 149, 0, 0);
+      }
+      18% {
+        opacity: 1;
+        transform: translateY(0) scale(1.032);
+        box-shadow: 0 0 0 9px rgba(255, 149, 0, 0.28);
+      }
+      35% {
+        transform: scale(0.99);
+        box-shadow: 0 0 0 0 rgba(255, 149, 0, 0);
+      }
+      53% {
+        transform: scale(1.032);
+        box-shadow: 0 0 0 11px rgba(255, 149, 0, 0.24);
+      }
+      70% {
+        transform: scale(0.995);
+        box-shadow: 0 0 0 0 rgba(255, 149, 0, 0);
+      }
+      86% {
+        transform: scale(1.02);
+        box-shadow: 0 0 0 7px rgba(255, 149, 0, 0.16);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 149, 0, 0);
+      }
+    }
+
+
+    @keyframes warningIconPulse {
+      0%, 100% { transform: scale(1); }
+      18%, 53%, 86% { transform: scale(1.2); }
+      35%, 70% { transform: scale(0.94); }
+    }
+
+
+    /* =========================================================
+       DYNAMIC iOS 27 CALENDAR SHEET / MODAL
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--backdrop-dim);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px 12px calc(14px + env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.34s ease;
+    }
+
+
+    @media (min-width: 560px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+
+    .calendar-sheet {
+      width: 100%;
+      max-width: 390px;
+      border-radius: 34px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(48px) saturate(220%);
+      -webkit-backdrop-filter: blur(48px) saturate(220%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-inner-rim), 0 32px 80px -12px rgba(0, 0, 0, 0.38);
+      padding: 12px 18px 20px;
+      transform: translateY(105%) scale(0.96);
+      transition: transform 0.46s var(--spring-sheet);
+      will-change: transform;
+    }
+
+
+    @media (min-width: 560px) {
+      .calendar-sheet {
+        transform: translateY(24px) scale(0.93);
+      }
+    }
+
+
+    .modal-backdrop.is-open .calendar-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+
+    .sheet-grabber {
+      width: 40px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--text-tertiary);
+      opacity: 0.35;
+      margin: 0 auto 14px;
+    }
+
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+
+    .cal-month-year-btn {
+      appearance: none;
+      border: 1px solid var(--control-border);
+      background: var(--control-bg);
+      color: var(--text-primary);
+      font-family: var(--font-ios);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      padding: 9px 14px;
+      border-radius: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s ease, transform 0.2s var(--spring-smooth), color 0.2s ease;
+    }
+
+
+    .cal-month-year-btn:hover {
+      color: var(--ios-blue);
+    }
+
+
+    .cal-month-year-btn:active {
+      transform: scale(0.96);
+    }
+
+
+    .cal-month-year-btn svg {
+      transition: transform 0.3s var(--spring-smooth);
+    }
+
+
+    .cal-month-year-btn.is-expanded svg {
+      transform: rotate(180deg);
+    }
+
+
+    .cal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+
+    .cal-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--control-border);
+      background: var(--control-bg);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--spring-smooth), background 0.2s ease, color 0.2s ease;
+    }
+
+
+    .cal-nav-btn:hover {
+      color: var(--ios-blue);
+      background: var(--ios-blue-soft);
+    }
+
+
+    .cal-nav-btn:active {
+      transform: scale(0.9);
+    }
+
+
+    /* Day Grid View */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+
+    .cal-weekdays span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      padding: 6px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      animation: fadeScaleIn 0.28s var(--spring-smooth);
+    }
+
+
+    .cal-day {
+      aspect-ratio: 1;
+      min-height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-ios);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      position: relative;
+      transition: transform 0.2s var(--spring-smooth), background 0.2s ease, color 0.2s ease;
+    }
+
+
+    .cal-day:hover:not(.is-empty):not(.is-selected) {
+      background: var(--ios-blue-soft);
+      color: var(--ios-blue);
+    }
+
+
+    .cal-day:active:not(.is-empty) {
+      transform: scale(0.88);
+    }
+
+
+    .cal-day.is-empty {
+      pointer-events: none;
+      opacity: 0;
+    }
+
+
+    .cal-day.is-today:not(.is-selected) {
+      color: var(--ios-blue);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1.5px var(--ios-blue);
+    }
+
+
+    .cal-day.is-selected {
+      background: var(--ios-blue);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 8px 18px -4px var(--ios-blue-glow);
+      transform: scale(1.04);
+    }
+
+
+    /* Month & Year Selector View */
+    .cal-picker-view {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeScaleIn 0.28s var(--spring-smooth);
+    }
+
+
+    .year-control-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 18px;
+      background: var(--control-bg);
+      border: 1px solid var(--control-border);
+    }
+
+
+    .year-step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: none;
+      background: var(--glass-bg-subtle);
+      color: var(--text-primary);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, transform 0.18s ease;
+    }
+
+
+    .year-step-btn:hover {
+      background: var(--ios-blue-soft);
+      color: var(--ios-blue);
+    }
+
+
+    .year-step-btn:active {
+      transform: scale(0.9);
+    }
+
+
+    .year-input {
+      width: 100px;
+      text-align: center;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-ios);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      outline: none;
+    }
+
+
+    .year-chips-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .year-chips-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+
+    .year-chip {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--control-border);
+      background: var(--control-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-ios);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+
+    .year-chip.is-active {
+      background: var(--ios-blue);
+      border-color: var(--ios-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px var(--ios-blue-glow);
+    }
+
+
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+
+    .month-tile {
+      border: 1px solid var(--control-border);
+      background: var(--control-bg);
+      color: var(--text-primary);
+      font-family: var(--font-ios);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 6px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s var(--spring-smooth);
+    }
+
+
+    .month-tile:hover {
+      border-color: var(--ios-blue);
+      color: var(--ios-blue);
+    }
+
+
+    .month-tile.is-active {
+      background: var(--ios-blue);
+      border-color: var(--ios-blue);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px var(--ios-blue-glow);
+    }
+
+
+    .cal-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+
+    .cal-footer-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ios-blue);
+      font-family: var(--font-ios);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.18s ease;
+    }
+
+
+    .cal-footer-btn:hover {
+      background: var(--ios-blue-soft);
+    }
+
+
+    .cal-footer-btn:active {
+      transform: scale(0.95);
+    }
+
+
+    .cal-footer-btn.is-close {
+      background: var(--control-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--control-border);
+    }
+
+
+    /* =========================================================
+       NEW FEATURE 2: SEARCHING DOTS OVERLAY + 3D FLIP TO CHECKMARK
+       ========================================================= */
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--backdrop-dim);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.34s ease;
+    }
+
+
+    .success-overlay.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+
+    .flip-scene {
+      width: 100%;
+      max-width: 316px;
+      height: 286px;
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      transform: scale(0.86) translateY(14px);
+      transition: transform 0.44s var(--spring-bounce);
+    }
+
+
+    .success-overlay.is-active .flip-scene {
+      transform: scale(1) translateY(0);
+    }
+
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transform: rotateY(0deg);
+      will-change: transform;
+    }
+
+
+    .flip-card-inner.is-flipped {
+      animation: cardFlipToBack 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+
+    @keyframes cardFlipToBack {
+      0% {
+        transform: rotateY(0deg) scale(1);
+      }
+      45% {
+        transform: rotateY(92deg) scale(1.06);
+      }
+      100% {
+        transform: rotateY(180deg) scale(1);
+      }
+    }
+
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 36px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-inner-rim), 0 34px 80px -12px rgba(0, 0, 0, 0.35);
+      padding: 34px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+
+    .flip-face-front {
+      transform: rotateY(0deg) translateZ(1px);
+      -webkit-transform: rotateY(0deg) translateZ(1px);
+    }
+
+
+    .flip-face-back {
+      transform: rotateY(180deg) translateZ(1px);
+      -webkit-transform: rotateY(180deg) translateZ(1px);
+    }
+
+
+    /* Modern 3 Large Bouncing Dots Loader */
+    .dots-loader {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 16px;
+      height: 76px;
+      padding-bottom: 10px;
+    }
+
+
+    .dot-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+
+    .bounce-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3da8ff 0%, #007aff 58%, #5856d6 100%);
+      box-shadow: 0 8px 18px -4px var(--ios-blue-glow), inset 0 2px 3px rgba(255, 255, 255, 0.58);
+      animation: iosDotJump 1.05s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+      will-change: transform;
+    }
+
+
+    .dot-col:nth-child(2) .bounce-dot {
+      background: linear-gradient(145deg, #54b2ff 0%, #0a84ff 55%, #5e5ce6 100%);
+      animation-delay: 0.16s;
+    }
+
+
+    .dot-col:nth-child(3) .bounce-dot {
+      background: linear-gradient(145deg, #6cc0ff 0%, #2d7dff 55%, #7c5cff 100%);
+      animation-delay: 0.32s;
+    }
+
+
+    .dot-shadow {
+      width: 18px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(0, 122, 255, 0.28);
+      filter: blur(2px);
+      animation: iosDotShadow 1.05s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+      will-change: transform, opacity;
+    }
+
+
+    .dot-col:nth-child(2) .dot-shadow {
+      animation-delay: 0.16s;
+    }
+
+
+    .dot-col:nth-child(3) .dot-shadow {
+      animation-delay: 0.32s;
+    }
+
+
+    @keyframes iosDotJump {
+      0%, 100% {
+        transform: translateY(0) scale(1.06, 0.92);
+      }
+      38% {
+        transform: translateY(-28px) scale(0.94, 1.08);
+      }
+      65% {
+        transform: translateY(0) scale(1.08, 0.90);
+      }
+      80% {
+        transform: translateY(-4px) scale(0.98, 1.02);
+      }
+    }
+
+
+    @keyframes iosDotShadow {
+      0%, 100% {
+        transform: scale(1.05);
+        opacity: 0.55;
+      }
+      38% {
+        transform: scale(0.54);
+        opacity: 0.18;
+      }
+      65% {
+        transform: scale(1.1);
+        opacity: 0.6;
+      }
+    }
+
+
+    .search-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+
+    /* Checkmark Stage on Flipped Back Face */
+    .check-stage {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      display: grid;
+      place-items: center;
+    }
+
+
+    .check-glow {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(40, 205, 65, 0.35) 0%, transparent 72%);
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+
+    .success-overlay.play-check .check-glow {
+      animation: glowBloom 0.9s var(--spring-smooth) 0.35s forwards;
+    }
+
+
+    @keyframes glowBloom {
+      to { opacity: 1; transform: scale(1.22); }
+    }
+
+
+    .check-svg {
+      width: 112px;
+      height: 112px;
+      overflow: visible;
+    }
+
+
+    .check-fill-bg {
+      fill: var(--ios-green);
+      opacity: 0;
+      transform-origin: 60px 60px;
+      transform: scale(0.75);
+    }
+
+
+    .success-overlay.play-check .check-fill-bg {
+      animation: fillBloom 0.45s var(--spring-smooth) 0.72s forwards;
+    }
+
+
+    @keyframes fillBloom {
+      to { opacity: 0.14; transform: scale(1); }
+    }
+
+
+    .check-circle-group {
+      transform-origin: 60px 60px;
+    }
+
+
+    .success-overlay.play-check .check-circle-group {
+      animation: spinCircle 0.95s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    }
+
+
+    .check-circle-stroke {
+      fill: none;
+      stroke: var(--ios-green);
+      stroke-width: 6.5;
+      stroke-linecap: round;
+      stroke-dasharray: 302;
+      stroke-dashoffset: 302;
+    }
+
+
+    .success-overlay.play-check .check-circle-stroke {
+      animation: drawCircle 0.92s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    }
+
+
+    @keyframes spinCircle {
+      0% { transform: rotate(-160deg); }
+      100% { transform: rotate(270deg); }
+    }
+
+
+    @keyframes drawCircle {
+      0%   { stroke-dashoffset: 302; }
+      35%  { stroke-dashoffset: 170; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+
+    .check-mark-path {
+      fill: none;
+      stroke: var(--ios-green);
+      stroke-width: 7.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 76;
+      stroke-dashoffset: 76;
+      transform-origin: 60px 60px;
+    }
+
+
+    .success-overlay.play-check .check-mark-path {
+      animation: drawCheck 0.48s var(--spring-smooth) 0.72s forwards, checkPop 0.38s var(--spring-bounce) 1.08s forwards;
+    }
+
+
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+
+    @keyframes checkPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+
+    .success-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+
+    .success-desc {
+      margin: -8px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+
+    /* =========================================================
+       UTILITY KEYFRAMES & SMALL SCREEN FINE-TUNING
+       ========================================================= */
+    @keyframes fadeScaleIn {
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.6); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+
+    @media (max-width: 360px) {
+      .glass-card {
+        padding: 22px 16px;
+        border-radius: 28px;
+      }
+      .brand-title {
+        font-size: 14px;
+      }
+      .dash-subtitle {
+        font-size: 22px;
+      }
+      .loading-text {
+        font-size: 16px;
+      }
+      .date-trigger-value {
+        font-size: 16.5px;
+      }
+      .cal-day {
+        min-height: 36px;
+        font-size: 14px;
+      }
+      .flip-scene {
+        height: 274px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Living iOS 27 Ambient Mesh Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+
+  <!-- Top Bar: New Technology Software -->
+  <header class="top-bar-wrap">
+    <div class="top-bar">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="brand-title">New Technology Software</span>
+      </div>
+
+
+      <div id="topStatusPill" class="status-pill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="topStatusLabel">Ověřuji</span>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- Main Content Stage -->
+  <main class="stage">
+    <section id="mainGlassCard" class="glass-card" aria-live="polite">
+
+
+      <!-- VIEW 1: Loading & Connection Verification -->
+      <div id="loadingView" class="view-panel loading-panel">
+        <div id="loadingIndicator" class="loading-row">
+          <div class="ios-spinner" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span class="loading-text">Počkejte, prosím</span>
+        </div>
+
+
+        <div id="connectionErrorBox" class="connection-status-box hidden" role="alert">
+          <!-- Animated Red Cross in Spinning Red Circle (Always shown on any failure) -->
+          <div id="connCrossStage" class="cross-stage" aria-hidden="true">
+            <div class="cross-glow"></div>
+            <svg class="cross-svg" viewBox="0 0 120 120">
+              <circle class="cross-fill-bg" cx="60" cy="60" r="48" />
+              <g class="cross-circle-group">
+                <circle class="cross-circle-stroke" cx="60" cy="60" r="48" />
+              </g>
+              <g class="cross-lines-group">
+                <path class="cross-line cross-line-1" d="M42 42 L78 78" />
+                <path class="cross-line cross-line-2" d="M78 42 L42 78" />
+              </g>
+            </svg>
+          </div>
+          <p id="connMessageText" class="conn-message is-red"></p>
+          <button id="retryBtn" type="button" class="btn-retry">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <polyline points="21 3 21 9 15 9"/>
+            </svg>
+            Zkusit znovu
+          </button>
+        </div>
+      </div>
+
+
+      <!-- VIEW 2: Tracking svozů (Shown after verified internet & DB) -->
+      <div id="dashboardView" class="view-panel dashboard-panel hidden">
+        <div class="dash-header stagger-item stagger-1">
+          <h1 class="dash-subtitle">Tracking svozů</h1>
+          <span class="verified-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Přihlášen místní uživatel
+          </span>
+        </div>
+
+
+        <div class="welcome-card stagger-item stagger-2">
+          <p class="welcome-greeting">
+            <strong>Dobrý den Adam</strong>, přihlášení proběhlo úspěšně.
+          </p>
+
+
+          <div class="next-pickup-highlight">
+            <span class="pickup-label">Aktuálně máte naplánovaný nejbližší svoz:</span>
+            <span class="pickup-date-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              22.12.2026
+            </span>
+          </div>
+
+
+          <p class="welcome-support-note">
+            Nevidíte požadovaný svoz? Zkuste to později znovu nebo kontaktujte podporu.
+          </p>
+        </div>
+
+
+        <div class="field-group stagger-item stagger-3">
+          <label for="dateTriggerBtn" class="field-label">Zvolte prosím datum svozu:</label>
+          <button id="dateTriggerBtn" type="button" class="date-trigger" aria-haspopup="dialog" aria-expanded="false">
+            <span class="date-trigger-left">
+              <span class="date-trigger-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="3"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                  <circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="date-trigger-meta">
+                <span id="selectedDateText" class="date-trigger-value">22.12.2026</span>
+                <span id="selectedDateDay" class="date-trigger-dayname">úterý</span>
+              </span>
+            </span>
+            <span class="date-trigger-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+
+        <div class="stagger-item stagger-4" style="display:flex; flex-direction:column; gap:14px;">
+          <button id="showStatusBtn" type="button" class="btn-primary">
+            <span>Zobrazit stav nyní</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+
+
+          <div id="dateWarningBox" class="date-warning hidden" role="alert">
+            <span class="warning-icon-wrap" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="6" x2="12" y2="14"/>
+                <circle cx="12" cy="18.2" r="0.8" fill="currentColor"/>
+              </svg>
+            </span>
+            <span>Litujeme, ale pro tento den pod Vaším účtem neevidujeme žádný naplánovaný svoz.</span>
+          </div>
+        </div>
+      </div>
+
+
+    </section>
+  </main>
+
+
+  <!-- Dynamic iOS 27 Calendar Sheet Modal -->
+  <div id="calendarBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Výběr data svozu">
+    <div class="calendar-sheet" id="calendarSheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+
+
+      <div class="cal-header">
+        <button id="calModeToggleBtn" type="button" class="cal-month-year-btn">
+          <span id="calMonthYearLabel">Prosinec 2026</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+
+        <div id="calNavGroup" class="cal-nav-group">
+          <button id="calPrevMonthBtn" type="button" class="cal-nav-btn" aria-label="Předchozí měsíc">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <button id="calNextMonthBtn" type="button" class="cal-nav-btn" aria-label="Následující měsíc">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+
+      <!-- Days View -->
+      <div id="calDaysView">
+        <div class="cal-weekdays">
+          <span>Po</span><span>Út</span><span>St</span><span>Čt</span><span>Pá</span><span>So</span><span>Ne</span>
+        </div>
+        <div id="calDaysGrid" class="cal-days-grid"></div>
+      </div>
+
+
+      <!-- Month & Year Picker View -->
+      <div id="calPickerView" class="cal-picker-view hidden">
+        <div class="year-control-bar">
+          <button id="yearMinusBtn" type="button" class="year-step-btn" aria-label="Předchozí rok">−</button>
+          <input id="yearDirectInput" type="number" class="year-input" min="1900" max="2200" aria-label="Rok" />
+          <button id="yearPlusBtn" type="button" class="year-step-btn" aria-label="Následující rok">+</button>
+        </div>
+
+
+        <div id="yearChipsStrip" class="year-chips-strip" aria-label="Rychlý výběr roku"></div>
+        <div id="monthsGrid" class="months-grid" aria-label="Výběr měsíce"></div>
+      </div>
+
+
+      <div class="cal-footer">
+        <button id="calTodayBtn" type="button" class="cal-footer-btn">Dnes</button>
+        <button id="calCloseBtn" type="button" class="cal-footer-btn is-close">Hotovo</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Searching Overlay (3 Bouncing Dots + "Hledám...") & 3D Flip to Success Checkmark -->
+  <div id="successOverlay" class="success-overlay" aria-live="assertive" role="status">
+    <div class="flip-scene">
+      <div id="flipCardInner" class="flip-card-inner">
+
+
+        <!-- FRONT FACE: 3 Large Bouncing Dots + "Hledám..." -->
+        <div class="flip-face flip-face-front">
+          <div class="dots-loader" aria-hidden="true">
+            <div class="dot-col">
+              <span class="bounce-dot"></span>
+              <span class="dot-shadow"></span>
+            </div>
+            <div class="dot-col">
+              <span class="bounce-dot"></span>
+              <span class="dot-shadow"></span>
+            </div>
+            <div class="dot-col">
+              <span class="bounce-dot"></span>
+              <span class="dot-shadow"></span>
+            </div>
+          </div>
+          <h2 class="search-title">Hledám...</h2>
+        </div>
+
+
+        <!-- BACK FACE: Green Spinning Circle + Checkmark & Redirect -->
+        <div class="flip-face flip-face-back">
+          <div class="check-stage">
+            <div class="check-glow"></div>
+            <svg class="check-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="check-fill-bg" cx="60" cy="60" r="48" />
+              <g class="check-circle-group">
+                <circle class="check-circle-stroke" cx="60" cy="60" r="48" />
+              </g>
+              <path class="check-mark-path" d="M38 61.5 L53 76.5 L83.5 44.5" />
+            </svg>
+          </div>
+          <h2 class="success-title">Svoz nalezen</h2>
+          <p class="success-desc">Načítání sledování svozu 22.12.2026…</p>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    (function () {
+      "use strict";
+
+
+      /* =========================================================
+         CONFIGURATION & CONSTANTS
+         ========================================================= */
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyA5Aa7_6aiWduZnVoggtdmshSQJXo9N0bk",
+        authDomain: "internetchec.firebaseapp.com",
+        databaseURL: "https://internetchec-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "internetchec",
+        storageBucket: "internetchec.firebasestorage.app",
+        messagingSenderId: "936588502045",
+        appId: "1:936588502045:web:92cb04495ce207400ad2f4"
+      };
+
+
+      const DB_TEST_KEY = "TestInternetConnection";
+      const DB_TEST_VALUE = "CV72BFIQPWBCU29FH2HS9QB29C";
+      const SLOW_THRESHOLD_MS = 10000;   // > 10 seconds = slow/unstable internet
+      const HARD_TIMEOUT_MS = 22000;     // Maximum wait before aborting stalled operations
+      const SEARCH_DURATION_MS = 2000;   // Always count 2 seconds for "Hledám..."
+      const REDIRECT_URL = "https://new-technology-software-nts.github.io/tracking-btn-svoznts-kod-22122026/";
+
+
+      const TARGET_PICKUP = { day: 22, month: 11, year: 2026 }; // JS month 11 = December
+
+
+      const MESSAGES = {
+        NO_INTERNET:
+          "Omlouváme se, ale momentálně nejste připojeni k síti internet. Zkontrolujte připojení k síti.",
+        DB_ERROR:
+          "Něco se pokazilo. Zkontrolujte připojení k síti a zkuste to znovu. Pokud to nepomůže, obraťte se na podporu a nahlaste problém NOT_INTERNET_CONNECTION[DATABASE_VERIFY_NOT_RESPONSE]",
+        SLOW_INTERNET:
+          "Zdá se, že Vaše internetové připojení je nestabilní a extrémně pomalé. Nebyli jsme schopni ověřit relaci na našem serveru. Zkuste to prosím znovu později."
+      };
+
+
+      const MONTHS_CS = [
+        "Leden", "Únor", "Březen", "Duben", "Květen", "Červen",
+        "Červenec", "Srpen", "Září", "Říjen", "Listopad", "Prosinec"
+      ];
+
+
+      const DAYS_CS = [
+        "neděle", "pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota"
+      ];
+
+
+      /* =========================================================
+         DOM REFERENCES
+         ========================================================= */
+      const mainGlassCard = document.getElementById("mainGlassCard");
+      const topStatusPill = document.getElementById("topStatusPill");
+      const topStatusLabel = document.getElementById("topStatusLabel");
+
+
+      const loadingView = document.getElementById("loadingView");
+      const loadingIndicator = document.getElementById("loadingIndicator");
+      const connectionErrorBox = document.getElementById("connectionErrorBox");
+      const connCrossStage = document.getElementById("connCrossStage");
+      const connMessageText = document.getElementById("connMessageText");
+      const retryBtn = document.getElementById("retryBtn");
+
+
+      const dashboardView = document.getElementById("dashboardView");
+      const dateTriggerBtn = document.getElementById("dateTriggerBtn");
+      const selectedDateText = document.getElementById("selectedDateText");
+      const selectedDateDay = document.getElementById("selectedDateDay");
+      const showStatusBtn = document.getElementById("showStatusBtn");
+      const dateWarningBox = document.getElementById("dateWarningBox");
+
+
+      const calendarBackdrop = document.getElementById("calendarBackdrop");
+      const calModeToggleBtn = document.getElementById("calModeToggleBtn");
+      const calMonthYearLabel = document.getElementById("calMonthYearLabel");
+      const calNavGroup = document.getElementById("calNavGroup");
+      const calPrevMonthBtn = document.getElementById("calPrevMonthBtn");
+      const calNextMonthBtn = document.getElementById("calNextMonthBtn");
+      const calDaysView = document.getElementById("calDaysView");
+      const calDaysGrid = document.getElementById("calDaysGrid");
+      const calPickerView = document.getElementById("calPickerView");
+      const yearMinusBtn = document.getElementById("yearMinusBtn");
+      const yearPlusBtn = document.getElementById("yearPlusBtn");
+      const yearDirectInput = document.getElementById("yearDirectInput");
+      const yearChipsStrip = document.getElementById("yearChipsStrip");
+      const monthsGrid = document.getElementById("monthsGrid");
+      const calTodayBtn = document.getElementById("calTodayBtn");
+      const calCloseBtn = document.getElementById("calCloseBtn");
+
+
+      const successOverlay = document.getElementById("successOverlay");
+      const flipCardInner = document.getElementById("flipCardInner");
+
+
+      /* =========================================================
+         STATE
+         ========================================================= */
+      let firebaseCache = null;
+      let isChecking = false;
+      let isSearching = false;
+      let isRedirecting = false;
+
+
+      // Default selected date: 22.12.2026
+      let selectedDate = { day: 22, month: 11, year: 2026 };
+      let viewMonth = 11;
+      let viewYear = 2026;
+      let isPickerMode = false;
+
+
+      /* =========================================================
+         CONNECTIVITY & FIREBASE VERIFICATION ENGINE (UNCHANGED)
+         ========================================================= */
+      function withTimeoutAndOfflineGuard(promise, timeoutMs) {
+        return new Promise((resolve, reject) => {
+          let settled = false;
+
+
+          const finish = (fn, value) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            window.removeEventListener("offline", onOffline);
+            fn(value);
+          };
+
+
+          const onOffline = () => finish(reject, new Error("OFFLINE"));
+          const timer = setTimeout(() => finish(reject, new Error("TIMEOUT")), timeoutMs);
+
+
+          window.addEventListener("offline", onOffline, { once: true });
+
+
+          promise.then(
+            (val) => finish(resolve, val),
+            (err) => finish(reject, err)
+          );
+        });
+      }
+
+
+      async function probeGeneralInternet(timeoutMs = 4500) {
+        if (!navigator.onLine) return false;
+
+
+        const probes = [
+          "https://www.gstatic.com/generate_204?t=" + Date.now(),
+          "https://1.1.1.1/cdn-cgi/trace?t=" + Date.now()
+        ];
+
+
+        for (const url of probes) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          try {
+            await fetch(url, {
+              method: "GET",
+              mode: "no-cors",
+              cache: "no-store",
+              signal: controller.signal
+            });
+            clearTimeout(timer);
+            return true;
+          } catch (_) {
+            clearTimeout(timer);
+          }
+        }
+        return false;
+      }
+
+
+      async function probeFirebaseHttpReachability(timeoutMs = 4500) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(
+            FIREBASE_CONFIG.databaseURL + "/.json?shallow=true&t=" + Date.now(),
+            { method: "GET", cache: "no-store", signal: controller.signal }
+          );
+          clearTimeout(timer);
+          return { reachable: true, ok: res.ok, status: res.status };
+        } catch (err) {
+          clearTimeout(timer);
+          return { reachable: false, aborted: err && err.name === "AbortError" };
+        }
+      }
+
+
+      async function loadFirebaseSDK() {
+        if (firebaseCache) return firebaseCache;
+
+
+        const [appMod, dbMod] = await withTimeoutAndOfflineGuard(
+          Promise.all([
+            import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+            import("https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js")
+          ]),
+          14000
+        );
+
+
+        const app = appMod.getApps().length
+          ? appMod.getApp()
+          : appMod.initializeApp(FIREBASE_CONFIG);
+
+
+        const db = dbMod.getDatabase(app);
+
+
+        firebaseCache = {
+          db,
+          ref: dbMod.ref,
+          remove: dbMod.remove,
+          set: dbMod.set,
+          get: dbMod.get
+        };
+        return firebaseCache;
+      }
+
+
+      function setTopStatus(state, label) {
+        topStatusPill.classList.remove("is-online", "is-error", "is-slow");
+        if (state) topStatusPill.classList.add(state);
+        topStatusLabel.textContent = label;
+      }
+
+
+      function showLoadingState() {
+        loadingView.classList.remove("hidden");
+        dashboardView.classList.add("hidden");
+        loadingIndicator.classList.remove("hidden");
+        connectionErrorBox.classList.add("hidden");
+        connCrossStage.classList.remove("is-animating");
+        setTopStatus("", "Ověřuji");
+      }
+
+
+      function showConnectionError(type, message) {
+        loadingView.classList.remove("hidden");
+        dashboardView.classList.add("hidden");
+        loadingIndicator.classList.add("hidden");
+        connectionErrorBox.classList.remove("hidden");
+
+
+        const isOrange = type === "orange";
+        connMessageText.className = "conn-message " + (isOrange ? "is-orange" : "is-red");
+        connMessageText.textContent = message;
+
+
+        // Replay animated red cross & spinning circle on any test/connection failure
+        connCrossStage.classList.remove("is-animating");
+        void connCrossStage.offsetWidth;
+        connCrossStage.classList.add("is-animating");
+
+
+        setTopStatus(isOrange ? "is-slow" : "is-error", isOrange ? "Pomalá síť" : "Odpojeno");
+      }
+
+
+      function showDashboard() {
+        loadingView.classList.add("hidden");
+        dashboardView.classList.remove("hidden");
+        setTopStatus("is-online", "Připojeno");
+        updateDateTriggerDisplay();
+      }
+
+
+      async function verifyInternetAndDatabase() {
+        if (isChecking) return;
+        isChecking = true;
+        showLoadingState();
+
+
+        // Quick immediate check for offline mode
+        if (!navigator.onLine) {
+          await new Promise((r) => setTimeout(r, 420));
+          showConnectionError("red", MESSAGES.NO_INTERNET);
+          isChecking = false;
+          return;
+        }
+
+
+        let fb;
+        try {
+          fb = await loadFirebaseSDK();
+        } catch (sdkErr) {
+          const online = await probeGeneralInternet(4000);
+          if (!online || sdkErr.message === "OFFLINE") {
+            showConnectionError("red", MESSAGES.NO_INTERNET);
+          } else if (sdkErr.message === "TIMEOUT") {
+            showConnectionError("orange", MESSAGES.SLOW_INTERNET);
+          } else {
+            showConnectionError("red", MESSAGES.DB_ERROR);
+          }
+          isChecking = false;
+          return;
+        }
+
+
+        const dbStartTime = performance.now();
+
+
+        try {
+          const { db, ref, remove, set, get } = fb;
+
+
+          const runAllDatabaseSteps = async () => {
+            // Step 1: Completely wipe database contents
+            await remove(ref(db));
+
+
+            // Step 2: Save TestInternetConnection = CV72BFIQPWBCU29FH2HS9QB29C
+            await set(ref(db, DB_TEST_KEY), DB_TEST_VALUE);
+
+
+            // Step 3: Read database content back and verify exact match
+            const snapshot = await get(ref(db, DB_TEST_KEY));
+            if (!snapshot.exists() || snapshot.val() !== DB_TEST_VALUE) {
+              throw new Error("DATABASE_VERIFY_MISMATCH");
+            }
+          };
+
+
+          await withTimeoutAndOfflineGuard(runAllDatabaseSteps(), HARD_TIMEOUT_MS);
+
+
+          const elapsedMs = performance.now() - dbStartTime;
+
+
+          // Step check: If all steps succeeded, but took longer than 10 seconds -> Slow internet (orange)
+          if (elapsedMs > SLOW_THRESHOLD_MS) {
+            showConnectionError("orange", MESSAGES.SLOW_INTERNET);
+          } else {
+            showDashboard();
+          }
+        } catch (err) {
+          if (!navigator.onLine || (err && err.message === "OFFLINE")) {
+            showConnectionError("red", MESSAGES.NO_INTERNET);
+          } else if (err && err.message === "TIMEOUT") {
+            const online = await probeGeneralInternet(4500);
+            if (!online) {
+              showConnectionError("red", MESSAGES.NO_INTERNET);
+            } else {
+              const fbProbe = await probeFirebaseHttpReachability(4500);
+              if (fbProbe.reachable && !fbProbe.ok) {
+                showConnectionError("red", MESSAGES.DB_ERROR);
+              } else if (fbProbe.aborted) {
+                showConnectionError("orange", MESSAGES.SLOW_INTERNET);
+              } else {
+                showConnectionError("red", MESSAGES.DB_ERROR);
+              }
+            }
+          } else {
+            // Firebase write/read/verify error — check if internet itself is down or DB failed
+            const online = await probeGeneralInternet(4000);
+            if (!online) {
+              showConnectionError("red", MESSAGES.NO_INTERNET);
+            } else {
+              showConnectionError("red", MESSAGES.DB_ERROR);
+            }
+          }
+        } finally {
+          isChecking = false;
+        }
+      }
+
+
+      retryBtn.addEventListener("click", verifyInternetAndDatabase);
+
+
+      /* =========================================================
+         DATE FORMATTING & DISPLAY
+         ========================================================= */
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+
+
+      function formatDateCS(d) {
+        return `${pad2(d.day)}.${pad2(d.month + 1)}.${d.year}`;
+      }
+
+
+      function getWeekdayNameCS(d) {
+        const dt = new Date(d.year, d.month, d.day);
+        return DAYS_CS[dt.getDay()];
+      }
+
+
+      function updateDateTriggerDisplay() {
+        selectedDateText.textContent = formatDateCS(selectedDate);
+        selectedDateDay.textContent = getWeekdayNameCS(selectedDate);
+      }
+
+
+      function hideDateWarning() {
+        dateWarningBox.classList.add("hidden");
+        dateWarningBox.classList.remove("show-anim");
+      }
+
+
+      /* =========================================================
+         DYNAMIC iOS 27 CALENDAR ENGINE
+         ========================================================= */
+      function openCalendar() {
+        if (isSearching || isRedirecting) return;
+        viewMonth = selectedDate.month;
+        viewYear = selectedDate.year;
+        isPickerMode = false;
+        syncCalendarViews();
+        renderCalendarDays();
+
+
+        calendarBackdrop.classList.add("is-open");
+        dateTriggerBtn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      }
+
+
+      function closeCalendar() {
+        calendarBackdrop.classList.remove("is-open");
+        dateTriggerBtn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+
+
+      function syncCalendarViews() {
+        calMonthYearLabel.textContent = `${MONTHS_CS[viewMonth]} ${viewYear}`;
+        calModeToggleBtn.classList.toggle("is-expanded", isPickerMode);
+        calNavGroup.classList.toggle("hidden", isPickerMode);
+        calDaysView.classList.toggle("hidden", isPickerMode);
+        calPickerView.classList.toggle("hidden", !isPickerMode);
+
+
+        if (isPickerMode) {
+          renderMonthYearPicker();
+        } else {
+          renderCalendarDays();
+        }
+      }
+
+
+      function renderCalendarDays() {
+        calDaysGrid.innerHTML = "";
+
+
+        const firstDayOfMonth = new Date(viewYear, viewMonth, 1);
+        // Convert Sunday=0..Saturday=6 to Monday=0..Sunday=6
+        const startOffset = (firstDayOfMonth.getDay() + 6) % 7;
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+
+        const today = new Date();
+        const todayY = today.getFullYear();
+        const todayM = today.getMonth();
+        const todayD = today.getDate();
+
+
+        for (let i = 0; i < startOffset; i++) {
+          const empty = document.createElement("span");
+          empty.className = "cal-day is-empty";
+          empty.setAttribute("aria-hidden", "true");
+          calDaysGrid.appendChild(empty);
+        }
+
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cal-day";
+          btn.textContent = day;
+
+
+          const isSelected =
+            selectedDate.day === day &&
+            selectedDate.month === viewMonth &&
+            selectedDate.year === viewYear;
+
+
+          const isToday =
+            todayD === day &&
+            todayM === viewMonth &&
+            todayY === viewYear;
+
+
+          if (isSelected) btn.classList.add("is-selected");
+          if (isToday) btn.classList.add("is-today");
+
+
+          btn.setAttribute("aria-label", `${day}. ${MONTHS_CS[viewMonth]} ${viewYear}`);
+          btn.addEventListener("click", () => {
+            selectedDate = { day, month: viewMonth, year: viewYear };
+            updateDateTriggerDisplay();
+            hideDateWarning();
+            renderCalendarDays();
+            setTimeout(closeCalendar, 150);
+          });
+
+
+          calDaysGrid.appendChild(btn);
+        }
+      }
+
+
+      function renderMonthYearPicker() {
+        yearDirectInput.value = viewYear;
+
+
+        // Render scrollable quick year chips around current year
+        yearChipsStrip.innerHTML = "";
+        const startY = Math.max(1900, viewYear - 12);
+        const endY = Math.min(2200, viewYear + 12);
+
+
+        let activeChip = null;
+        for (let y = startY; y <= endY; y++) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "year-chip" + (y === viewYear ? " is-active" : "");
+          chip.textContent = y;
+          chip.addEventListener("click", () => {
+            viewYear = y;
+            calMonthYearLabel.textContent = `${MONTHS_CS[viewMonth]} ${viewYear}`;
+            renderMonthYearPicker();
+          });
+          yearChipsStrip.appendChild(chip);
+          if (y === viewYear) activeChip = chip;
+        }
+
+
+        if (activeChip) {
+          requestAnimationFrame(() => {
+            activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          });
+        }
+
+
+        // Render 12 month tiles
+        monthsGrid.innerHTML = "";
+        MONTHS_CS.forEach((name, idx) => {
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = "month-tile" + (idx === viewMonth ? " is-active" : "");
+          tile.textContent = name;
+          tile.addEventListener("click", () => {
+            viewMonth = idx;
+            isPickerMode = false;
+            syncCalendarViews();
+          });
+          monthsGrid.appendChild(tile);
+        });
+      }
+
+
+      dateTriggerBtn.addEventListener("click", openCalendar);
+      calCloseBtn.addEventListener("click", closeCalendar);
+
+
+      calendarBackdrop.addEventListener("click", (e) => {
+        if (e.target === calendarBackdrop) closeCalendar();
+      });
+
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && calendarBackdrop.classList.contains("is-open")) {
+          closeCalendar();
+        }
+      });
+
+
+      calModeToggleBtn.addEventListener("click", () => {
+        isPickerMode = !isPickerMode;
+        syncCalendarViews();
+      });
+
+
+      calPrevMonthBtn.addEventListener("click", () => {
+        viewMonth--;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear--;
+        }
+        calMonthYearLabel.textContent = `${MONTHS_CS[viewMonth]} ${viewYear}`;
+        renderCalendarDays();
+      });
+
+
+      calNextMonthBtn.addEventListener("click", () => {
+        viewMonth++;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear++;
+        }
+        calMonthYearLabel.textContent = `${MONTHS_CS[viewMonth]} ${viewYear}`;
+        renderCalendarDays();
+      });
+
+
+      yearMinusBtn.addEventListener("click", () => {
+        if (viewYear > 1900) {
+          viewYear--;
+          calMonthYearLabel.textContent = `${MONTHS_CS[viewMonth]} ${viewYear}`;
+          renderMonthYearPicker();
+        }
+      });
+
+
+      yearPlusBtn.addEventListener("click", () => {
+        if (viewYear < 2200) {
+          viewYear++;
+          calMonthYearLabel.textContent = `${MONTHS_CS[viewMonth]} ${viewYear}`;
+          renderMonthYearPicker();
+        }
+      });
+
+
+      yearDirectInput.addEventListener("change", () => {
+        const parsed = parseInt(yearDirectInput.value, 10);
+        if (!Number.isNaN(parsed) && parsed >= 1900 && parsed <= 2200) {
+          viewYear = parsed;
+          calMonthYearLabel.textContent = `${MONTHS_CS[viewMonth]} ${viewYear}`;
+          renderMonthYearPicker();
+        } else {
+          yearDirectInput.value = viewYear;
+        }
+      });
+
+
+      calTodayBtn.addEventListener("click", () => {
+        const now = new Date();
+        selectedDate = {
+          day: now.getDate(),
+          month: now.getMonth(),
+          year: now.getFullYear()
+        };
+        viewMonth = selectedDate.month;
+        viewYear = selectedDate.year;
+        isPickerMode = false;
+        updateDateTriggerDisplay();
+        hideDateWarning();
+        syncCalendarViews();
+      });
+
+
+      /* =========================================================
+         EXACT TIMER HELPER & DATE VERIFICATION FLOW
+         ========================================================= */
+      function waitExactMs(durationMs) {
+        return new Promise((resolve) => {
+          const targetEnd = performance.now() + durationMs;
+          const finishCheck = () => {
+            const remaining = targetEnd - performance.now();
+            if (remaining <= 0) {
+              resolve();
+            } else {
+              setTimeout(finishCheck, Math.min(remaining, 100));
+            }
+          };
+          setTimeout(finishCheck, durationMs);
+        });
+      }
+
+
+      function resetSearchOverlayState() {
+        successOverlay.classList.remove("is-active", "play-check");
+        flipCardInner.classList.remove("is-flipped");
+        mainGlassCard.classList.remove("is-receded");
+      }
+
+
+      showStatusBtn.addEventListener("click", async () => {
+        if (isSearching || isRedirecting) return;
+
+
+        isSearching = true;
+        showStatusBtn.disabled = true;
+        dateTriggerBtn.disabled = true;
+        hideDateWarning();
+
+
+        // Reset flip card to front ("Hledám..." + 3 bouncing dots) before showing overlay
+        flipCardInner.classList.remove("is-flipped");
+        successOverlay.classList.remove("play-check");
+        void flipCardInner.offsetWidth;
+
+
+        mainGlassCard.classList.add("is-receded");
+        successOverlay.classList.add("is-active");
+
+
+        // Always compute exact 2-second searching pause
+        await waitExactMs(SEARCH_DURATION_MS);
+
+
+        const isValidPickupDate =
+          selectedDate.day === TARGET_PICKUP.day &&
+          selectedDate.month === TARGET_PICKUP.month &&
+          selectedDate.year === TARGET_PICKUP.year;
+
+
+        if (isValidPickupDate) {
+          // Valid date (22.12.2026): dynamically flip card in 3D & play spinning green checkmark
+          isRedirecting = true;
+          flipCardInner.classList.add("is-flipped");
+
+
+          // Start checkmark animation right as the card flips past 90°
+          setTimeout(() => {
+            successOverlay.classList.add("play-check");
+          }, 260);
+
+
+          // Redirect smoothly after checkmark animation completes
+          setTimeout(() => {
+            window.location.href = REDIRECT_URL;
+          }, 2000);
+        } else {
+          // Invalid date: return back to main page and pulse warning message
+          successOverlay.classList.remove("is-active");
+          mainGlassCard.classList.remove("is-receded");
+
+
+          setTimeout(() => {
+            isSearching = false;
+            showStatusBtn.disabled = false;
+            dateTriggerBtn.disabled = false;
+
+
+            dateWarningBox.classList.remove("hidden", "show-anim");
+            void dateWarningBox.offsetWidth;
+            dateWarningBox.classList.add("show-anim");
+            dateWarningBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }, 300);
+        }
+      });
+
+
+      // Reset UI cleanly if user navigates back via iOS Safari bfcache
+      window.addEventListener("pageshow", (e) => {
+        if (e.persisted) {
+          isSearching = false;
+          isRedirecting = false;
+          showStatusBtn.disabled = false;
+          dateTriggerBtn.disabled = false;
+          resetSearchOverlayState();
+        }
+      });
+
+
+      /* =========================================================
+         BOOTSTRAP ON LOAD
+         ========================================================= */
+      updateDateTriggerDisplay();
+      verifyInternetAndDatabase();
+    })();
+  </script>
+</body>
+</html>
